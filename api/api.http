@@ -1,0 +1,47 @@
+### 🧾 Get semua todos
+GET http://localhost:8000/api/todos/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ4NTI0ODM3LCJpYXQiOjE3NDg1MjQ1MzcsImp0aSI6IjIxZDc0YTkxNTE4MTQwNTg4NjRlYzhhMWE1NDA3MWJmIiwidXNlcl9pZCI6MX0.y7ANauSR8EHusSTJ2Ko87eq9BasLBQqxxo6m28m5Z3g
+Content-Type: application/json
+
+
+### ➕ Tambah todo baru
+POST http://localhost:8000/api/todos/
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "title": "Belajar REST Client",
+  "is_completed": false
+}
+
+### ✅ Toggle (PATCH) status todo
+PATCH http://localhost:8000/api/todos/1/
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "is_completed": true
+}
+
+### 🗑️ Hapus todo
+DELETE http://localhost:8000/api/todos/1/
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+
+### 🔐 Login user
+POST http://localhost:8000/api/auth/login/
+Content-Type: application/json
+
+{
+  "username": "Minji",
+  "password": "atomichabit"
+}
+
+### ♻️ Refresh token
+POST http://localhost:8000/api/auth/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc0ODU5ODI5MSwiaWF0IjoxNzQ4NTExODkxLCJqdGkiOiJiZmM3MzEzMTMxNWM0NDAyYjU1MDRlODQxZmY2MDZlOSIsInVzZXJfaWQiOjF9.rDGBTO1FBnqh-tjhW_Zkn4N6oS0Cgox7GOlYfexHTbA"
+}
